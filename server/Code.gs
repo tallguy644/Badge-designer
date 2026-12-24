@@ -1,8 +1,7 @@
-/* Order inbox for the Badge Designer and the Keychain Designer. Runs in the shop owner's Google account.
-   The two products stay apart: each has its own Drive folder and its own order numbers (B-1001, K-1001).
-   Each order becomes a folder with a ready-to-open 3MF, and an email with the file attached.
+/* Order inbox for the Badge Designer. Runs in the shop owner's Google account.
+   Each order becomes a folder in Drive under "Badge Orders" (B-1001, B-1002...) with a ready-to-open 3MF, and an email with the file attached.
    The 3MF is written here from checked numbers; no file made by a customer is ever passed along as a 3MF. */
-var SHOPS = { badge: { folder: 'Badge Orders', letter: 'B' }, keychain: { folder: 'Keychain Orders', letter: 'K' } }, PRIVATE_FILE = 'badge-private.json', MAX_PER_DAY = 40;
+var SHOPS = { badge: { folder: 'Badge Orders', letter: 'B' } }, PRIVATE_FILE = 'badge-private.json', MAX_PER_DAY = 40;
 
 function doGet() { return ContentService.createTextOutput('Order inbox is running.'); }
 
@@ -27,7 +26,7 @@ function check(d) {
   if (d.website) return { bot: true };
   var c = d.customer || {}, o = { key: String(d.key || ''), kind: d.kind };
   if (!/^[0-9a-f]{24}$/.test(o.key)) throw bad('Please reload the page and try again.');
-  if (o.kind !== 'badge' && o.kind !== 'keychain') throw bad('Unknown product.');
+  if (o.kind !== 'badge') throw bad('Unknown product.');
   o.name = text(c.name, 60); o.email = text(c.email, 120); o.ref = text(c.ref, 40); o.note = text(c.note, 600); o.qty = Math.round(Number(c.qty));
   if (!o.name) throw bad('Please enter your name.');
   if (!/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(o.email)) throw bad('Please check your email address.');
@@ -115,6 +114,6 @@ function take(o) {
   } catch (err) { cache.remove(o.key); throw err; }
 }
 
-/* Run this once from the editor. It asks for permission, makes the two folders and emails you. */
-function setup() { var p = privateShapes(); if (!p.slider || !p.yubikey) throw new Error('The badge file is not right'); MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Order inbox is ready', 'Badge orders: ' + rootFolder('badge').getUrl() + '\nKeychain orders: ' + rootFolder('keychain').getUrl()); }
+/* Run this once from the editor. It asks for permission, makes the folder and emails you. */
+function setup() { var p = privateShapes(); if (!p.slider || !p.yubikey) throw new Error('The badge file is not right'); MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Badge order inbox is ready', 'Badge orders will be saved here: ' + rootFolder('badge').getUrl()); }
 if (typeof module !== 'undefined') module.exports = { check: check, files3mf: files3mf, addHolder: addHolder };
