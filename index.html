@@ -19,6 +19,7 @@
   label>span:first-child{flex:0 0 auto}
   input[type=range]{flex:1;accent-color:var(--accent);min-width:0}
   output{width:52px;text-align:right;color:var(--text);font-variant-numeric:tabular-nums}
+  input.num{width:58px;background:#121417;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 6px;font:inherit;text-align:right}
   textarea,select{width:100%;background:#121417;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit}
   textarea{height:70px;resize:vertical}
   select{width:auto;flex:1;padding:5px 6px}
@@ -83,8 +84,8 @@
     <button class="btn wide" id="upload">Upload a photo</button>
     <div id="photoTools">
       <div class="note">Drag the photo on the badge to move it. Pinch or scroll to resize.</div>
-      <label><span>Size</span><input type="range" id="scale" min="10" max="250" step="0.5"><output></output></label>
-      <label><span>Turn</span><input type="range" id="rot" min="-180" max="180" step="1"><output></output></label>
+      <label><span>Size</span><input type="range" id="scale" min="10" max="250" step="0.5"><input type="number" class="num" id="n-scale" min="10" max="250" step="0.5" aria-label="Size amount"></label>
+      <label><span>Turn</span><input type="range" id="rot" min="-180" max="180" step="1"><input type="number" class="num" id="n-rot" min="-180" max="180" step="1" aria-label="Turn amount"></label>
       <div class="row"><button class="btn ghost" id="fitP">Fit</button><button class="btn ghost" id="fillP">Fill badge</button><button class="btn ghost" id="removeP">Remove</button></div>
     </div>
   </fieldset>
@@ -93,8 +94,8 @@
     <button class="btn ghost wide" id="autoBg">Remove background</button>
     <div class="seg" data-key="tool" style="margin-top:8px"><button data-v="move">Move</button><button data-v="tap">Tap erase</button><button data-v="brush">Brush</button><button data-v="restore">Restore</button></div>
     <div class="note" id="toolNote"></div>
-    <label><span id="tolLabel">Reach</span><input type="range" id="tol" min="2" max="40" step="1"><output></output></label>
-    <label><span>Brush size</span><input type="range" id="brush" min="1" max="15" step="0.5"><output></output></label>
+    <label><span id="tolLabel">Reach</span><input type="range" id="tol" min="2" max="40" step="1"><input type="number" class="num" id="n-tol" min="2" max="40" step="1" aria-label="Reach amount"></label>
+    <label><span>Brush size</span><input type="range" id="brush" min="1" max="15" step="0.5"><input type="number" class="num" id="n-brush" min="1" max="15" step="0.5" aria-label="Brush size amount"></label>
     <div class="row"><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="whole">Bring it all back</button></div>
   </fieldset>
 
@@ -102,8 +103,8 @@
     <input type="text" id="t1" maxlength="24" placeholder="Name" aria-label="Name">
     <input type="text" id="t2" maxlength="30" placeholder="Second line" aria-label="Second line" style="margin-top:6px">
     <label><span>Font</span><select id="font"></select></label>
-    <label><span>Name size</span><input type="range" id="s1" min="3" max="16" step="0.5"><output></output></label>
-    <label><span>Second size</span><input type="range" id="s2" min="3" max="12" step="0.5"><output></output></label>
+    <label><span>Name size</span><input type="range" id="s1" min="3" max="16" step="0.5"><input type="number" class="num" id="n-s1" min="3" max="16" step="0.5" aria-label="Name size amount"></label>
+    <label><span>Second size</span><input type="range" id="s2" min="3" max="12" step="0.5"><input type="number" class="num" id="n-s2" min="3" max="12" step="0.5" aria-label="Second size amount"></label>
     <label><span>Color</span><select id="tcol"></select></label>
     <div class="note">Drag the words on the badge to move them.</div>
   </fieldset>
@@ -115,9 +116,9 @@
   </fieldset>
 
   <details><summary>Fine-tune the printed photo</summary>
-    <label><span>Brightness</span><input type="range" id="bright" min="-40" max="40" step="1"><output></output></label>
-    <label><span>Contrast</span><input type="range" id="contrast" min="0" max="2" step="0.1"><output></output></label>
-    <label><span>Simplify</span><input type="range" id="detail" min="0.6" max="3" step="0.1"><output></output></label>
+    <label><span>Brightness</span><input type="range" id="bright" min="-40" max="40" step="1"><input type="number" class="num" id="n-bright" min="-40" max="40" step="1" aria-label="Brightness amount"></label>
+    <label><span>Contrast</span><input type="range" id="contrast" min="0" max="2" step="0.1"><input type="number" class="num" id="n-contrast" min="0" max="2" step="0.1" aria-label="Contrast amount"></label>
+    <label><span>Simplify</span><input type="range" id="detail" min="0.6" max="3" step="0.1"><input type="number" class="num" id="n-detail" min="0.6" max="3" step="0.1" aria-label="Simplify amount"></label>
     <button class="btn ghost wide" id="reset">Start over</button>
   </details>
 </aside>

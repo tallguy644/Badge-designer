@@ -24,7 +24,7 @@ FONT_GROUPS.forEach(([g, l]) => { const og = document.createElement('optgroup');
 ['Holder color', 'Color 2', 'Color 3', 'Color 4'].forEach((n, i) => { if (i) $('tcol').appendChild(new Option(n, i)); });
 const mm = v => (+v).toFixed(1) + ' mm', fmt = { scale: v => Math.round(v) + ' mm', rot: v => v + '°', tol: v => v, brush: mm, s1: mm, s2: mm, bright: v => v, contrast: v => (+v).toFixed(1), detail: v => (+v).toFixed(1) };
 const ART = new Set(['scale', 'rot', 's1', 's2', 'bright', 'contrast', 'detail']);
-function show(k) { const el = $(k); el.value = S[k]; el.nextElementSibling.textContent = fmt[k](S[k]); }
+function show(k) { const el = $(k); el.value = S[k]; const o = el.nextElementSibling; if (o && o.tagName === 'INPUT') { if (document.activeElement !== o) o.value = S[k]; } else if (o) o.textContent = fmt[k](S[k]); }
 const TOOL = { move: 'Move mode. Tap erase and Brush cut out anything you don’t want.', tap: 'Tap a part of the background and matching colors next to it disappear. Reach sets how much goes.', brush: 'Paint over anything you want gone.', restore: 'Paint to bring parts of the photo back.' };
 function syncUI() {
   Object.keys(fmt).forEach(show); $('t1').value = S.t1; $('t2').value = S.t2; $('font').value = S.font; $('tcol').value = S.tcol;
@@ -36,6 +36,13 @@ function syncUI() {
   drawColors();
 }
 for (const k in fmt) $(k).addEventListener('input', e => { S[k] = +e.target.value; show(k); if (ART.has(k)) changed(); else save(); });
+for (const k in fmt) { const n = $('n-' + k); if (!n) continue;
+  n.addEventListener('change', () => { const el = $(k); let v = parseFloat(n.value);
+    if (isNaN(v)) { show(k); return; }
+    v = Math.min(+el.max, Math.max(+el.min, v)); const st = parseFloat(el.step) || 1; v = Math.round(v / st) * st; v = Math.round(v * 1000) / 1000;
+    el.value = v; el.dispatchEvent(new Event('input')); n.value = el.value; });
+  n.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); n.blur(); } });
+}
 for (const k of ['t1', 't2']) $(k).addEventListener('input', e => { S[k] = e.target.value; changed(); });
 $('font').onchange = e => { S.font = e.target.value; changed(); };
 $('tcol').onchange = e => { S.tcol = +e.target.value; changed(); };
